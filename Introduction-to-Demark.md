@@ -1,4 +1,4 @@
-Demark, as in demarcate, is a [markup](https://en.wikipedia.org/wiki/Markup_language) [meta-language](https://en.wikipedia.org/wiki/Metalanguage) like [XML](https://en.wikipedia.org/wiki/XML). Just as XML is extended to create other markup languages like [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics), [RSS](https://en.wikipedia.org/wiki/RSS), and [Atom](https://en.wikipedia.org/wiki/Atom_(web_standard)), similarly Demark can also be extended to create other markup languages. Unlike XML, Demark is designed for readability and ease of writing. Demark syntax was inspired by [LaTeX](https://en.wikipedia.org/wiki/LaTeX).
+In this tutorial, you'll learn the syntax of Demark. We highly recommend that you open a text editor and type in the changes while reading the article.
 
 ## Our First Demark File
 
