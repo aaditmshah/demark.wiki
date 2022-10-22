@@ -5,4 +5,4 @@ Demark, as in demarcate, is a [markup](https://en.wikipedia.org/wiki/Markup_lang
 ## Navigating the Wiki
 
 - Are you a beginner? Learn about the syntax of Demark in our [Introduction to Demark](Introduction-to-Demark) article.
-- Want to get started using Demark? Learn how to extend Demark to create a new markup language in our [Extending Demark](Extending-Demark) article.
+- Want to get started using Demark? Learn how to create a new markup language in our [Extending Demark](Extending-Demark) article.
