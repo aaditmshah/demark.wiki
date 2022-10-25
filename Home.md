@@ -6,3 +6,4 @@ Demark, as in demarcate, is a [markup](https://en.wikipedia.org/wiki/Markup_lang
 
 - Are you a beginner? Learn about the syntax of Demark in our [Introduction to Demark](Introduction-to-Demark) article.
 - Want to get started using Demark? Learn how to create a new markup language in our [Extending Demark](Extending-Demark) article.
+- Looking for documentation on a particular function or TypeScript type? Take a look at our [API Reference](API-Reference) article.
