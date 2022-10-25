@@ -164,3 +164,177 @@ type Decoders<T, A> = {
 const pure: <A>(value: A) => <T>(state: State<T>) => Result<T, A>;
 ```
 </details>
+
+<details>
+<summary><strong>Function <code>map</code></strong></summary>
+
+<br/>The `map` function combines one or more decoders and transforms their results.
+
+**Type Declaration**
+
+```typescript
+const map: <T, A, B extends unknown[], C>(morphism: (value: A, ...values: B) => C, firstDecoder: Decoder<T, A>, ...restDecoders: Decoders<T, B>) => Decoder<T, C>;
+```
+
+**Usage**
+
+In the following example, we combine the decoders for `\link{anchor text}` and `~href{https://en.wikipedia.org/wiki/Anchor_text}` and transform the results into a `Link` object.
+
+```typescript
+import * as dm from "@demark/parser";
+
+interface Link {
+  anchor: string;
+  href: string;
+}
+
+const createLink = (anchor: string, href: string): Link => ({ anchor, href });
+
+const link = dm.group(
+  dm.map(
+    createLink,
+    dm.tagged("link", dm.text),
+    dm.tagged("href", dm.text)
+  )
+);
+
+export { link };
+```
+</details>
+
+<details>
+<summary><strong>Function <code>alt</code></strong></summary>
+
+<br/>The `alt` function returns the union of two or more decoders.
+
+**Type Declaration**
+
+```typescript
+const alt: <T, A, B extends Stream<unknown>>(firstDecoder: Decoder<T, A>, ...restDecoders: Decoders<T, B>) => Decoder<T, A | B[number]>;
+```
+
+**Usage**
+
+The following `content` decoder matches either some text or `\code{some code}`.
+
+```typescript
+import * as dm from "@demark/parser";
+
+const content = dm.alt(dm.text, dm.group(dm.tagged("code", dm.text)));
+
+export { content };
+```
+</details>
+
+<details>
+<summary><strong>Function <code>bind</bind></strong></summary>
+
+<br/>The `bind` enables monadic decoding, i.e. chaining decoders where the second decoder depends upon the result of the first decoder.
+
+**Type Declaration**
+
+```typescript
+const bind: <T, A, B>(decoder: Decoder<T, A>, arrow: (value: A) => Decoder<T, B>) => Decoder<T, B>;
+```
+</details>
+
+<details>
+<summary><strong>Interface <code>Kleene&lt;T, A&gt;</code></strong></summary>
+
+<br/>`Kleene<T, A>` represents two decoders. First, a decoder which is repeated one or more times, i.e. Kleene plus. Second, a decoder which is repeated zero or more times, i.e. Kleene star.
+
+**Type Declaration**
+
+```typescript
+interface Kleene<T, A> {
+    plus: Decoder<T, Stream<A>>;
+    star: Decoder<T, A[]>;
+}
+```
+</details>
+
+<details>
+<summary><strong>Function <code>kleene</code></strong></summary>
+
+<br/>The `kleene` functions returns two decoders. First, a decoder which repeats the input decoder one or more times, i.e. Kleene plus. Second, a decoder which repeats the input decoder zero or more times, i.e. Kleene star.
+
+**Type Declaration**
+
+```typescript
+const kleene: <T, A>(decoder: Decoder<T, A>) => Kleene<T, A>;
+```
+</details>
+
+<details>
+<summary><strong>Function <code>some</code></strong></summary>
+
+<br/>The `some` function returns a decoder which repeats the input decoder one or more times.
+
+**Type Declaration**
+
+```typescript
+const some: <T, A>(decoder: Decoder<T, A>) => Decoder<T, Stream<A>>;
+```
+</details>
+
+<details>
+<summary><strong>Function <code>many</code></strong></summary>
+
+<br/>The `many` function returns a decoder which repeats the input decoder zero or more times.
+
+**Type Declaration**
+
+```typescript
+const many: <T, A>(decoder: Decoder<T, A>) => Decoder<T, A[]>;
+```
+</details>
+
+<details>
+<summary><strong>Function <code>decode</code></strong></summary>
+
+<br/>The `decode` function runs the input decoder on the input value.
+
+**Type Declaration**
+
+```typescript
+const decode: <T, A>(decoder: Decoder<T, A>, array: T[]) => A;
+```
+</details>
+
+<details>
+<summary><strong>Decoder <code>text</code></strong></summary>
+
+<br/>The `text` decoder matches some text within curly brackets. For example, it matches `some code` within `\code{some code}`.
+
+**Type Declaration**
+
+```typescript
+const text: Decoder<Data, string>;
+```
+</details>
+
+<details>
+<summary><strong>Function <code>group</code></strong></summary>
+
+<br/>The `group` function converts tagged content decoders into a tagged content group decoder.
+
+**Type Declaration**
+
+```typescript
+const group: <A>(decoder: Decoder<TaggedContent, A>) => Decoder<Data, A>;
+```
+</details>
+
+<details>
+<summary><strong>Function <code>tagged</code></strong></summary>
+
+<br/>The `tagged` function matches some tagged content with the given tag name and matching the given content schema.
+
+For example, `dm.tagged("code", dm.text)` matches `\code{some code}` or `~code{some code}`.
+
+**Type Declaration**
+
+```typescript
+const tagged: <A>(id: string, decoder: Decoder<Data, A>) => Decoder<TaggedContent, A>;
+```
+</details>
