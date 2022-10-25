@@ -3,14 +3,11 @@ This is the API reference of the [`@demark/parser`](https://www.npmjs.com/packag
 # Parser API
 
 <details>
-<summary>
+<summary><strong>Type <code>Stream&lt;A&gt;</code></strong></summary>
 
-## Type `Stream<A>`
-</summary>
+<br/>`Stream<A>` represents a non-empty array with elements of type `A`.
 
-`Stream<A>` represents a non-empty array with elements of type `A`.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 type Stream<A> = [A, ...A[]];
@@ -18,14 +15,11 @@ type Stream<A> = [A, ...A[]];
 </details>
 
 <details>
-<summary>
+<summary><strong>Type <code>Data</code></strong></summary>
 
-## Type `Data`
-</summary>
+<br/>`Data` represents some textual content or a nested tag group of a tag.
 
-`Data` represents some textual content or a nested tag group of a tag.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 type Data = string | TaggedContentGroup;
@@ -33,14 +27,11 @@ type Data = string | TaggedContentGroup;
 </details>
 
 <details>
-<summary>
+<summary><strong>Type <code>Content</code></strong></summary>
 
-## Type `Content`
-</summary>
+<br/>`Content` represents the content of a tag, i.e. everything between the curly brackets of some tagged content.
 
-`Content` represents the content of a tag, i.e. everything between the curly brackets of some tagged content.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 type Content = Stream<Data>;
@@ -48,14 +39,11 @@ type Content = Stream<Data>;
 </details>
 
 <details>
-<summary>
+<summary><strong>Interface <code>TaggedContent</code></strong></summary>
 
-## Interface `TaggedContent`
-</summary>
+<br/>`TaggedContent` represents tags such as `\link{anchor text}` or `~href{https://en.wikipedia.org/wiki/Anchor_text}`.
 
-`TaggedContent` represents tags such as `\link{anchor text}` or `~href{https://en.wikipedia.org/wiki/Anchor_text}`.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 interface TaggedContent {
@@ -66,14 +54,11 @@ interface TaggedContent {
 </details>
 
 <details>
-<summary>
+<summary><strong>Type <code>TaggedContentGroup</code></strong></summary>
 
-## Type `TaggedContentGroup`
-</summary>
+<br/>`TaggedContentGroup` represents tag groups such as `\link{anchor text}~href{https://en.wikipedia.org/wiki/Anchor_text}`.
 
-`TaggedContentGroup` represents tag groups such as `\link{anchor text}~href{https://en.wikipedia.org/wiki/Anchor_text}`.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 type TaggedContentGroup = Stream<TaggedContent>;
@@ -81,14 +66,11 @@ type TaggedContentGroup = Stream<TaggedContent>;
 </details>
 
 <details>
-<summary>
+<summary><strong>Function <code>parse</code></strong></summary>
 
-## Function `parse`
-</summary>
+<br/>The `parse` function parses a Demark file into an AST.
 
-The `parse` function parses a Demark file into an AST.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 const parse: (bytes: Uint8Array) => TaggedContentGroup;
@@ -116,14 +98,11 @@ main().catch((error) => {
 # Decoder API
 
 <details>
-<summary>
+<summary><strong>Interface <code>State&lt;T&gt;</code></strong></summary>
 
-## Interface `State<T>`
-</summary>
+<br/>`State<T>` represents the internal state of a decoder.
 
-`State<T>` represents the internal state of a decoder.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 interface State<T> {
@@ -134,14 +113,11 @@ interface State<T> {
 </details>
 
 <details>
-<summary>
+<summary><strong>Interface <code>Result&lt;T, A&gt;</code></strong></summary>
 
-## Interface `Result<T, A>`
-</summary>
+<br/>`Result<T, A>` represents the return value of a decoder.
 
-`Result<T, A>` represents the return value of a decoder.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 interface Result<T, A> {
@@ -152,14 +128,11 @@ interface Result<T, A> {
 </details>
 
 <details>
-<summary>
+<summary><strong>Type <code>Decoder&lt;T, A&gt;</code></strong></summary>
 
-## Type `Decoder<T, A>`
-</summary>
+<br/>`Decoder<T, A>` represents a decoder which tries to decode arrays of type `T[]` into a value of type `A`.
 
-`Decoder<T, A>` represents a decoder which tries to decode arrays of type `T[]` into a value of type `A`.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 type Decoder<T, A> = (state: State<T>) => Result<T, A>;
@@ -167,14 +140,11 @@ type Decoder<T, A> = (state: State<T>) => Result<T, A>;
 </details>
 
 <details>
-<summary>
+<summary><strong>Type <code>Decoders&lt;T, A&gt;</code></strong></summary>
 
-## Type `Decoders<T, A>`
-</summary>
+<br/>`Decoders<T, A>` represents an array of decoders. For example, `Decoders<T, [A, B, C]>` is equivalent to `[Decoder<T, A>, Decoder<T, B>, Decoder<T, C>]`.
 
-`Decoders<T, A>` represents an array of decoders. For example, `Decoders<T, [A, B, C]>` is equivalent to `[Decoder<T, A>, Decoder<T, B>, Decoder<T, C>]`.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 type Decoders<T, A> = {
@@ -184,14 +154,11 @@ type Decoders<T, A> = {
 </details>
 
 <details>
-<summary>
+<summary><strong>Function <code>pure</code></strong></summary>
 
-## Function `pure`
-</summary>
+<br/>The `pure` function returns a pure decoder. A pure decoder always succeeds with the given input value. It also doesn't modify the internal state.
 
-The `pure` function returns a pure decoder. A pure decoder always succeeds with the given input value. It also doesn't modify the internal state.
-
-### Type Declaration
+**Type Declaration**
 
 ```typescript
 const pure: <A>(value: A) => <T>(state: State<T>) => Result<T, A>;
