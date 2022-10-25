@@ -76,7 +76,7 @@ type TaggedContentGroup = Stream<TaggedContent>;
 const parse: (bytes: Uint8Array) => TaggedContentGroup;
 ```
 
-### Usage
+**Usage**
 
 ```typescript
 import { readFile } from "node:fs/promises";
